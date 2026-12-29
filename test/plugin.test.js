@@ -104,6 +104,9 @@ test("client 三层：token + 结构选择器双写兜底 + 插槽/DOM 注入", 
   // 收起态是眼睛挂签，不再是「挽」字方块
   assert.match(client, /wz-portrait-eye/);
   assert.doesNotMatch(client, /content:'挽'/);
+  // 收起态固定 48px：!important 压过展开内联尺寸 + applyCollapsedBox 同步内联
+  assert.match(client, /\.wz-collapsed\{width:48px!important;height:48px!important/);
+  assert.match(client, /applyCollapsedBox/);
   // 警示带：真黑黄条纹宽带，SVG 矢量带面（平滑边缘无锯齿）+ DIY 笔刷。
   // 条纹印在带子上：本地坐标生成，分界线与带边夹角恒定 45°、沿带长
   // 每色 30，禁止屏幕固定 pattern（不同朝向夹角会不一致）。
@@ -163,9 +166,9 @@ test("同人图署名在 NOTICE 与 README，版本三处一致", () => {
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
   const client = readFileSync(new URL("../lib/client.js", import.meta.url), "utf8");
   const host = readFileSync(new URL("../lib/index.js", import.meta.url), "utf8");
-  assert.equal(pkg.version, "0.8.1");
-  assert.match(client, /VERSION = "0\.8\.1"/);
-  assert.match(host, /VERSION = "0\.8\.1"/);
+  assert.equal(pkg.version, "0.8.2");
+  assert.match(client, /VERSION = "0\.8\.2"/);
+  assert.match(host, /VERSION = "0\.8\.2"/);
 });
 
 test("自定义壁纸：本地存储、上传/链接、删除回落", () => {
