@@ -1,0 +1,62 @@
+{
+  "author": "zyf-666",
+  "description": "挽昼皮肤 — a Zenless Zone Zero Sunbringer (挽昼) skin for DeepSeek Harness: official wallpapers + credited fan art + dynamic (video) wallpapers (cover, face clear of the sidebar), custom image/video wallpaper upload/URL stored locally, Zenless street-style components (solid near-black/paper panels, clipped corners, hard shadows, black-yellow hazard tape (DIY drawable in settings), halftone, sticker bubbles, hang-tag portrait, print-dot particles, brand/headline slots), interactive Sunbringer pendant widget (pull the charm: wink board pops out showing last-round cost estimate + DeepSeek balance, draggable/resizable), light & dark themes, settings page.",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "immediately": true,
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "icon": "./icon.png",
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.5.0"
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./cordis.patch.yml": {
+      "default": "./cordis.patch.yml"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "icon.png",
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "skin",
+    "theme",
+    "wallpaper",
+    "zenless-zone-zero",
+    "wanzhou",
+    "sunbringer",
+    "cordis",
+    "plugin"
+  ],
+  "license": "MIT",
+  "main": "lib/index.js",
+  "name": "dsh-skin-wanzhou",
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/client.js",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "0.8.0"
+}

@@ -1,0 +1,6 @@
+# Bundle layer for dsh-skin-wanzhou （挽昼皮肤）.
+# package.json 的 dsh.bundle.patch 指向本文件，安装后 DSH 把这一行
+# 插入 profile 插件树；没有它，包装上了也不会被加载。
+- insert:
+    - id: dsh-skin-wanzhou
+      name: 'dsh-skin-wanzhou'
