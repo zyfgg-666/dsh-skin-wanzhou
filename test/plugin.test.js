@@ -107,6 +107,12 @@ test("client 三层：token + 结构选择器双写兜底 + 插槽/DOM 注入", 
   // 收起态固定 48px：!important 压过展开内联尺寸 + applyCollapsedBox 同步内联
   assert.match(client, /\.wz-collapsed\{width:48px!important;height:48px!important/);
   assert.match(client, /applyCollapsedBox/);
+  // 立绘照片可自选：上传/链接/恢复默认，仅存本机 IndexedDB
+  assert.match(client, /setPortraitPhotoFromFile/);
+  assert.match(client, /setPortraitPhotoFromUrl/);
+  assert.match(client, /resetPortraitPhoto/);
+  assert.match(client, /portrait-photo/);
+  assert.match(client, /立绘照片/);
   // 警示带：真黑黄条纹宽带，SVG 矢量带面（平滑边缘无锯齿）+ DIY 笔刷。
   // 条纹印在带子上：本地坐标生成，分界线与带边夹角恒定 45°、沿带长
   // 每色 30，禁止屏幕固定 pattern（不同朝向夹角会不一致）。
