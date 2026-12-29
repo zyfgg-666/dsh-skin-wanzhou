@@ -85,7 +85,13 @@ test("client 三层：token + 结构选择器双写兜底 + 插槽/DOM 注入", 
   assert.match(client, /clip-path:polygon/);
   assert.match(client, /repeating-linear-gradient\(45deg,#ffd60a 0 21\.2px,#0b0b0d 21\.2px 42\.4px\)/);
   assert.match(client, /radial-gradient\(var\(--wz-halftone\)/);
-  assert.match(client, /drop-shadow\(7px 7px 0/);
+  // 侧栏贴边无缝：无 margin/clip/filter（filter/clip 会困住 Windows 标题栏 fixed 收起按钮）
+  assert.match(client, /margin:0;border-radius:0;border:none;border-right:2px/);
+  assert.doesNotMatch(client, /margin:12px -12px/);
+  // 立绘可拖动/手柄缩放/捏合/持久/重置
+  assert.match(client, /wz-portrait-handle/);
+  assert.match(client, /dsh-skin-wanzhou:portrait/);
+  assert.match(client, /resetPortraitBox/);
   assert.match(client, /SUNBRINGER \/\/ 挽昼/);
   assert.match(client, /#ffd60a/);
   assert.match(client, /wz-hero-headline/);
@@ -157,9 +163,9 @@ test("同人图署名在 NOTICE 与 README，版本三处一致", () => {
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
   const client = readFileSync(new URL("../lib/client.js", import.meta.url), "utf8");
   const host = readFileSync(new URL("../lib/index.js", import.meta.url), "utf8");
-  assert.equal(pkg.version, "0.8.0");
-  assert.match(client, /VERSION = "0\.8\.0"/);
-  assert.match(host, /VERSION = "0\.8\.0"/);
+  assert.equal(pkg.version, "0.8.1");
+  assert.match(client, /VERSION = "0\.8\.1"/);
+  assert.match(host, /VERSION = "0\.8\.1"/);
 });
 
 test("自定义壁纸：本地存储、上传/链接、删除回落", () => {
