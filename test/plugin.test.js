@@ -101,6 +101,11 @@ test("client 三层：token + 结构选择器双写兜底 + 插槽/DOM 注入", 
   assert.ok(existsSync(new URL("../assets/icon.png", import.meta.url)), "assets/icon.png");
   assert.ok(existsSync(new URL("../icon.png", import.meta.url)), "icon.png");
   assert.equal(JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).icon, "./icon.png");
+  // DSH 元信息校验：icon 必须 ≤256KiB（根目录与 assets 副本都算）
+  for (const p of ["../icon.png", "../assets/icon.png"]) {
+    const size = readFileSync(new URL(p, import.meta.url)).length;
+    assert.ok(size < 256 * 1024, `${p} ${size}B exceeds 256KiB`);
+  }
   // 收起态是眼睛挂签，不再是「挽」字方块
   assert.match(client, /wz-portrait-eye/);
   assert.doesNotMatch(client, /content:'挽'/);
@@ -172,9 +177,9 @@ test("同人图署名在 NOTICE 与 README，版本三处一致", () => {
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
   const client = readFileSync(new URL("../lib/client.js", import.meta.url), "utf8");
   const host = readFileSync(new URL("../lib/index.js", import.meta.url), "utf8");
-  assert.equal(pkg.version, "0.8.2");
-  assert.match(client, /VERSION = "0\.8\.2"/);
-  assert.match(host, /VERSION = "0\.8\.2"/);
+  assert.equal(pkg.version, "0.8.3");
+  assert.match(client, /VERSION = "0\.8\.3"/);
+  assert.match(host, /VERSION = "0\.8\.3"/);
 });
 
 test("自定义壁纸：本地存储、上传/链接、删除回落", () => {
